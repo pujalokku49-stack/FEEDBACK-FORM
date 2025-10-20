@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback Form</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <h2>Feedback Form</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn-feedback" type="submit" aria-label="Submit feedback">
+         <span class="btn-icon" aria-hidden="true">✉️</span>
+         <span>Submit feedback</span>
+        </button>
+        <style>
+         :root{
+           --btn-bg-start: #2563eb; /* left color */
+           --btn-bg-end: #1e40af; /* right color */
+           --btn-accent: rgba(255,255,255,0.12);
+           --btn-text: #ffffff;
+           --btn-radius: 12px;
+           --btn-padding: 0.7rem 1.15rem;
+           --btn-shadow: 0 6px 18px rgba(16,24,40,0.25);
+           --btn-hover-shadow: 0 10px 28px rgba(16,24,40,0.30);
+           --btn-transition: 220ms cubic-bezier(.2,.9,.3,1);
+           --btn-font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+          }
+
+         /* Base button */
+        .btn-feedback{
+           display: inline-flex;
+           align-items: center;
+           gap: 0.6rem;
+           padding: var(--btn-padding);
+           border-radius: var(--btn-radius);
+           background: linear-gradient(120deg, var(--btn-bg-start), var(--btn-bg-end));
+           color: var(--btn-text);
+           border: 0;
+           box-shadow: var(--btn-shadow);
+           font-family: var(--btn-font);
+           font-weight: 600;
+           font-size: 0.95rem;
+           line-height: 1;
+           letter-spacing: 0.01em;
+           cursor: pointer;
+           text-decoration: none;
+           -webkit-tap-highlight-color: transparent;
+           transition: transform var(--btn-transition), box-shadow var(--btn-transition), filter var(--btn-transition);
+           will-change: transform, box-shadow;
+           padding-left: 1.1rem;
+           padding-right: 1.1rem;
+        }
+
+        /* Subtle glossy accent */
+        .btn-feedback::before{
+          content: "";
+          position: absolute;
+          pointer-events: none;
+        }
+
+        /* Hover & focus */
+        .btn-feedback:hover{
+           transform: translateY(-3px);
+           box-shadow: var(--btn-hover-shadow);
+           filter: saturate(1.06) brightness(1.02);
+        }
+
+        .btn-feedback:active{
+           transform: translateY(0) scale(.995);
+           box-shadow: 0 6px 14px rgba(16,24,40,0.22);
+        }
+
+        .btn-feedback:focus{
+            outline: none;
+        }
+
+       /* Visible keyboard focus (high-contrast ring) */
+       .btn-feedback:focus-visible{
+            box-shadow: 0 0 0 4px rgba(37,99,235,0.18), var(--btn-hover-shadow);
+            border-radius: calc(var(--btn-radius) + 2px);
+        }
+
+        /* Icon styling */
+        .btn-feedback .btn-icon{
+            display: inline-grid;
+            place-items: center;
+            width: 1.6em;
+            height: 1.6em;
+            font-size: 1.05em;
+            border-radius: 0.5rem;
+            background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+            box-shadow: inset 0 -1px 0 var(--btn-accent);
+        }
+
+        /* Disabled state */
+        .btn-feedback[disabled],
+        .btn-feedback:disabled{
+             opacity: .55;
+             cursor: not-allowed;
+             transform: none;
+             box-shadow: none;
+             filter: grayscale(.06);
+        }
+
+        /* Respect reduced motion */
+        @media (prefers-reduced-motion: reduce){
+              .btn-feedback, .btn-feedback:hover, .btn-feedback:active { transition: none; transform: none; }
+        }
+
+        /* Small responsive tweak */
+        @media (max-width:420px){
+            .btn-feedback{ font-size:0.92rem; padding:0.6rem 0.9rem; gap:0.45rem; }
+     }
+     </style>
+    </form>
+</body>
+</html>
